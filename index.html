@@ -212,8 +212,11 @@ footer b{color:#fff}footer a{color:#c9d3ef;text-decoration:none;display:block;pa
       <li><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="3" fill="#3b2f9a"/><path d="M3 8l13 10L29 8" stroke="#fff" stroke-width="2.4" fill="none"/></svg><div><b>Email</b><span><a href="mailto:gcips2077@gmail.com">gcips2077@gmail.com</a></span></div></li>
     </ul>
   </div>
-  <form class="form" id="cf" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate>
-    <input type="hidden" name="form-name" value="enquiry">
+  <form class="form" id="cf" name="enquiry" method="POST" action="https://formsubmit.co/gcips2077@gmail.com" novalidate>
+    <input type="hidden" name="_subject" id="fsub" value="Website enquiry">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="fnext" value="">
     <label>Your name *<input id="cn" name="name" required autocomplete="name"></label>
     <label>Phone *<input id="cp" name="phone" required inputmode="tel" autocomplete="tel"></label>
     <label class="full">Email<input id="ce" name="email" type="email" autocomplete="email"></label>
@@ -237,7 +240,7 @@ footer b{color:#fff}footer a{color:#c9d3ef;text-decoration:none;display:block;pa
 
 <script>
 {
-/* Enquiries are stored by Netlify Forms and emailed to this address (set in Netlify: Forms > Form notifications) */
+/* Enquiries are emailed to this address by FormSubmit (formsubmit.co). The first one sends an activation email that must be clicked once. */
 const TO='gcips2077@gmail.com';
 const SV=[
  ['courses','i-pc','Basic Computer Course','आधारभूत कम्प्युटर','Windows, typing, files and folders, internet, email and everyday computer use.'],
@@ -266,16 +269,15 @@ document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()
 const cs=document.getElementById('cs');cs.innerHTML=['General enquiry','Computer courses','Admission','Message for Jeevan Kandel','Message for Bhupendra Timilsena'].concat(SV.map(s=>s[2])).map(t=>`<option>${esc(t)}</option>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-enq]');if(!b)return;const t=b.dataset.enq;if(![...cs.options].some(o=>o.value===t))cs.add(new Option(t,t));cs.value=t;document.getElementById('contact').scrollIntoView();setTimeout(()=>document.getElementById('cn').focus({preventScroll:true}),400)});
 const cf=document.getElementById('cf'),cmsg=document.getElementById('cmsg'),send=document.getElementById('send');
-cf.addEventListener('submit',async e=>{e.preventDefault();
-  for(const id of ['cn','cp']){const el=document.getElementById(id);if(!el.value.trim()){cmsg.textContent='Please fill in your name and phone number.';el.focus();return}}
-  const ce=document.getElementById('ce');if(ce.value&&!ce.checkValidity()){cmsg.textContent='Please check the email address.';ce.focus();return}
-  const d=Object.fromEntries(new FormData(cf).entries());if(d._honey)return;delete d._honey;
-  const body=new URLSearchParams(new FormData(cf)).toString();
-  send.disabled=true;cmsg.textContent='Sending…';
-  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw new Error('HTTP '+r.status);
-    cf.reset();cmsg.innerHTML='<b>Thank you! धन्यवाद।</b> Your enquiry has been sent. We will contact you soon.'}
-  catch(x){const txt='Name: '+d.name+'\nPhone: '+d.phone+(d.email?'\nEmail: '+d.email:'')+'\nEnquiry about: '+d.topic+'\n\n'+(d.message||'');cmsg.innerHTML='';cmsg.append('We could not send the form from here. Please email us at ',Object.assign(document.createElement('a'),{href:'mailto:'+TO+'?subject='+encodeURIComponent('Website enquiry: '+d.topic)+'&body='+encodeURIComponent(txt),textContent:TO}),' with your details.')}
-  finally{send.disabled=false}});
+cf.addEventListener('submit',e=>{
+  for(const id of ['cn','cp']){const el=document.getElementById(id);if(!el.value.trim()){e.preventDefault();cmsg.textContent='Please fill in your name and phone number.';el.focus();return}}
+  const ce=document.getElementById('ce');if(ce.value&&!ce.checkValidity()){e.preventDefault();cmsg.textContent='Please check the email address.';ce.focus();return}
+  if(location.protocol==='file:'){e.preventDefault();cmsg.textContent='The form sends only from the live website. Please email us at '+TO+'.';return}
+  document.getElementById('fsub').value='Website enquiry: '+cs.value+' from '+document.getElementById('cn').value.trim();
+  document.getElementById('fnext').value=location.origin+location.pathname+'?sent=1#contact';
+  send.disabled=true;cmsg.textContent='Sending…'});
+if(new URLSearchParams(location.search).get('sent')==='1'){cmsg.innerHTML='<b>Thank you! धन्यवाद।</b> Your enquiry has been sent. We will contact you soon.';history.replaceState(null,'',location.pathname+'#contact')}
+window.addEventListener('pageshow',()=>{send.disabled=false});
 document.getElementById('yr').textContent=new Date().getFullYear();
 const mt=document.getElementById('mt'),menu=document.getElementById('menu');
 mt.addEventListener('click',()=>{const o=menu.classList.toggle('on');mt.setAttribute('aria-expanded',o)});
