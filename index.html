@@ -7,15 +7,15 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Gifted Computer Institute & Photo Studio, Birendranagar-1, Surkhet. Computer courses, photo studio and office services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;700;800&family=Open+Sans:wght@700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly, local and confident; a Surkhet institute that teaches skills and makes photos.
    IDEA: a classroom computer and a studio camera on one desk: learning and photography under one roof.
    PICTURE: layered desk scene in the hero: monitor with a lesson, camera, printed photos, ID card.
    COLOUR and TYPE: navy #3b2f9a dominant, crimson #e0533a accent, white paper; Mukta for Nepali and English.
    LAYOUT: sticky header, hero with scene, about + steps, services one by one with Enquire now, team, contact, footer. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1024);--alt:light-dark(#f3f5fb,#111936);--card:light-dark(#fff,#152044);--ink:light-dark(#121a33,#ecf0fb);--mute:light-dark(#566079,#a3acc6);--line:light-dark(#e3e7f1,#26325a);--navy:#3b2f9a;--navyt:light-dark(#3b2f9a,#b9b0ff);--red:#e0533a;--redt:light-dark(#e0533a,#ff8a6e);--wa:#1fa855}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#0a1024);--alt:light-dark(#f3f5fb,#111936);--card:light-dark(#fff,#152044);--ink:light-dark(#121a33,#ecf0fb);--mute:light-dark(#566079,#a3acc6);--line:light-dark(#e3e7f1,#26325a);--navy:#3b2f9a;--navyt:light-dark(#3b2f9a,#b9b0ff);--red:#e0533a;--redt:light-dark(#e0533a,#ff8a6e);--wa:#1fa855}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
@@ -78,10 +78,64 @@ footer{background:#211a5c;color:#c9d3ef;padding:40px 0 24px;font-size:15px}
 footer b{color:#fff}footer a{color:#c9d3ef;text-decoration:none;display:block;padding:3px 0}footer a:hover{color:#fff}
 .copy{border-top:1px solid #ffffff22;margin-top:28px;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px #0005}
-.fab svg{width:32px;height:32px}
+.fab svg{width:32px;height:32px;color:#fff}
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
 @media(max-width:980px){nav.menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}nav.menu.on{display:flex}nav.menu a{padding:12px}#mt{display:block}.hd>.btn{display:none}.hg,.ab,.ct{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){body{font-size:16px}.svc li{grid-template-columns:44px minmax(0,1fr)}.svc .ic{width:44px;height:44px}.svc .ic svg{width:24px;height:24px}.svc .btn{grid-column:1/-1}.form{grid-template-columns:1fr}.ft{grid-template-columns:1fr}.quick{grid-template-columns:1fr;margin-top:-24px}.hero .row .btn{flex:1 1 100%}}
+
+/* Elegant theme: deep ink indigo, generous space, serif headings, soft shadows, orange used sparingly. */
+:root{--bg:light-dark(#fff,#0d0b22);--alt:light-dark(#f7f6fb,#141130);--card:light-dark(#fff,#1a1640);--ink:light-dark(#1b1838,#efedfa);--mute:light-dark(#5f5c78,#aaa6c8);--line:light-dark(#ebe9f3,#2a2552);--ink2:#1c1650}
+body{font-weight:400;letter-spacing:.005em}
+h1,h2{font-family:"Playfair Display",Mukta,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.08}h2{font-size:clamp(30px,3.8vw,44px)}
+h3{font-weight:700;letter-spacing:0}
+.band{padding:clamp(64px,9vw,120px) 0}
+.kick{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px;color:var(--redt)}
+.kick::before{content:"";width:28px;height:1.5px;background:currentColor;flex:none}
+.lead{font-weight:300;font-size:18.5px;line-height:1.7}
+.btn{border-radius:999px;font-weight:600;padding:11px 24px;letter-spacing:.01em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{filter:none;transform:translateY(-1px);box-shadow:0 8px 22px #1c165033}
+.btn.p{background:var(--navy);color:#fff}
+.btn.s{padding:8px 18px}
+header{background:light-dark(#ffffffe6,#0d0b22e6);border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+nav.menu a{font-weight:400;color:var(--mute)}nav.menu a:hover{background:none;color:var(--navyt)}
+.hd>.btn{background:var(--navy);color:#fff}
+.hero{background:radial-gradient(1200px 600px at 85% 20%,#3b2f9a 0%,transparent 60%),linear-gradient(160deg,#1c1650 0%,#231b66 60%,#1a1448 100%)}
+.hero h1{color:#fff}.hero .kick{color:#ffb8a5}.hero p.lead{color:#d9d6f2}
+.hero .btn.p{background:#fff;color:#1c1650}.hero .btn.o{border:1.5px solid #ffffff66}
+.hero .btn.o:hover{border-color:#fff}
+.trust li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff9a7f;margin-right:9px;vertical-align:middle}
+.scene{filter:drop-shadow(0 30px 40px #0006)}
+.quick{gap:0;margin-top:-44px;background:var(--card);border-radius:22px;box-shadow:0 24px 60px #1c165024;overflow:hidden}
+.quick a{border:0;border-radius:0;box-shadow:none;padding:24px 26px;border-left:1px solid var(--line);transition:background .2s}
+.quick a:first-child{border-left:0}.quick a:hover{background:var(--alt)}
+.quick b{font-family:"Playfair Display",Mukta,serif;font-weight:600;font-size:19px}
+.steps li{border:0;box-shadow:0 10px 30px #1c165012;border-radius:18px;padding:20px}
+.steps li::before{background:none;color:var(--navyt);border:1.5px solid var(--navyt);font-family:"Playfair Display",serif;font-weight:600}
+.tabs button{border-radius:999px;font-weight:500;background:transparent}
+.tabs button[aria-pressed=true]{background:var(--ink2);border-color:var(--ink2)}
+.svc{gap:0;background:var(--card);border-radius:24px;box-shadow:0 20px 50px #1c165014;padding:6px 26px}
+.svc li{border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;padding:22px 0}
+.svc li:last-child{border-bottom:0}
+.svc .ic{border-radius:50%;background:light-dark(#f2f0fa,#241f50)}
+.svc h3{font-family:"Playfair Display",Mukta,serif;font-weight:600;font-size:21px}
+.svc .np{font-size:14px;font-weight:400}
+.svc .btn{background:transparent;color:var(--navyt);border:1.5px solid var(--line)}
+.svc .btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.svc .btn svg use,.svc .btn .wi{color:inherit}
+.mem{border:0;border-radius:24px;box-shadow:0 20px 50px #1c165018}
+.mem .ph{background:linear-gradient(160deg,#1c1650,#3b2f9a)}
+.mem h3{font-family:"Playfair Display",Mukta,serif;font-weight:600;font-size:24px}
+.mem .role{font-weight:500}
+.form{border:0;border-radius:24px;box-shadow:0 20px 50px #1c165018;padding:30px}
+input,select,textarea{border-radius:12px;background:light-dark(#faf9fd,#120f2c);border-color:var(--line)}
+input:focus,select:focus,textarea:focus{border-color:var(--navyt);outline:none;box-shadow:0 0 0 3px #3b2f9a22}
+#send{background:var(--navy)}
+footer{background:#120e33}
+.fab{background:var(--ink2);box-shadow:0 12px 30px #1c165055}
+@media(max-width:980px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:nth-child(3){border-left:0}.quick a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.quick{grid-template-columns:1fr}.quick a{border-left:0;border-top:1px solid var(--line)}.quick a:first-child{border-top:0}.svc{padding:4px 18px}.form{padding:20px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -99,7 +153,7 @@ footer b{color:#fff}footer a{color:#c9d3ef;text-decoration:none;display:block;pa
   <path d="M10 26v22" stroke="#4b4b55" stroke-width="2.5"/>
   <path d="M7 48h6l1 10H6z" fill="#4b4b55"/>
 <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NzNmOTc4Ni0xZjZmLTRmYjYtODRkMi1kMTk5ZDA0YTEzZGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAPOs+2DKTAw1YaqjPStHA4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZmE2ZDM1Ni1jYWI3LTQwZTgtYTU1Yi02MzVjMWQ5ZmMyOWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSRGgjwvSl0jRaUIzhtmPUAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1Ssnr/rN3jH4pyLOWnJE3Y5zccx05B7zpv1sasBgN+mkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDbasny5hiArsq7170yX4GYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMSFBV2Swj1fpQSJ6DwH96rWHNwz7/8tFAmB50a8AnLeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQPBZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ3M2Y5Nzg2LTFmNmYtNGZiNi04NGQyLWQxOTlkMDRhMTNkZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEwNTEyZmU5LTU4NjQtNDZhZi1hZGYyLWNkZDg4MjljNjgxNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDVKyev+s3eMfinIs5ackTdjnNxzHTkHvOm/WxqwGA36aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg0OcnFIDO3rtxZoWNKyONLa/zi5X2eP3zGlmPoLeAazeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggO5hSTWoQtE/G8DvWOYmU8fRBkGb3WXX0NISeoY91Ggx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQABLknRdIBFbSvVPrDl95MPVTOOb9bW8h8PuwIb+xvbbYqqMFT9R4AhYWnaxgrFj/qfSAGBvN8wtyut3BKrAOf0=</c2pa:manifest></metadata></symbol>
-<symbol id="mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M4 9l12 9 12-9" stroke="#fff" stroke-width="2.6" fill="none"/></symbol>
+<symbol id="mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 9l12 9 12-9" stroke="currentColor" stroke-width="2.6" fill="none"/></symbol>
 <symbol id="wa" viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-2.6-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4Z"/></symbol>
 <symbol id="i-pc" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="17" rx="2" fill="#3b2f9a"/><rect x="6" y="8" width="20" height="11" fill="#fff"/><rect x="13" y="22" width="6" height="4" fill="#3b2f9a"/><rect x="9" y="26" width="14" height="2.5" rx="1" fill="#e0533a"/></symbol>
 <symbol id="i-doc" viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="2" fill="#3b2f9a"/><rect x="10" y="9" width="12" height="2" fill="#fff"/><rect x="10" y="14" width="12" height="2" fill="#fff"/><rect x="10" y="19" width="8" height="2" fill="#e0533a"/></symbol>
@@ -164,7 +218,7 @@ footer b{color:#fff}footer a{color:#c9d3ef;text-decoration:none;display:block;pa
   <div>
     <h3 style="margin-bottom:14px">How admission works · भर्ना प्रक्रिया</h3>
     <ol class="steps">
-      <li><div><b>Enquire</b><span>Send us a WhatsApp message or visit the institute.</span></div></li>
+      <li><div><b>Enquire</b><span>Send us the enquiry form or visit the institute.</span></div></li>
       <li><div><b>Choose a course and time</b><span>We help you pick the right course and a morning, day or evening batch.</span></div></li>
       <li><div><b>Admission and ID card</b><span>Fill in the form with a photo and receive your student ID card.</span></div></li>
       <li><div><b>Learn and get certified</b><span>Attend classes, sit the final exam and receive your certificate.</span></div></li>
